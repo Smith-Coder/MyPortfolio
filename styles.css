@@ -601,6 +601,21 @@ footer {
 .v-gears .g2 { animation: v-spin 4s linear infinite reverse; }
 @keyframes v-spin { to { transform: rotate(360deg); } }
 
+/* Chat: typing dots with staggered bounce */
+.v-chat svg circle,
+.v-chat circle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: v-chat-bounce 1.6s ease-in-out infinite;
+}
+.v-chat svg circle:nth-of-type(1), .v-chat circle:nth-of-type(1) { animation-delay: 0s; }
+.v-chat svg circle:nth-of-type(2), .v-chat circle:nth-of-type(2) { animation-delay: 0.2s; }
+.v-chat svg circle:nth-of-type(3), .v-chat circle:nth-of-type(3) { animation-delay: 0.4s; }
+@keyframes v-chat-bounce {
+  0%, 100% { transform: translateY(0); opacity: 0.85; }
+  50% { transform: translateY(-6px); opacity: 1; }
+}
+
 /* ============ Skill → project filtering ============ */
 .chips span[data-skill] {
   cursor: pointer;
